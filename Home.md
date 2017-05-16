@@ -6,9 +6,15 @@ When data is loaded by a data source attached to a UI widget (or by code interac
 
 The library **devextreme-query-mongodb** implements the required logic to query data from a MongoDB collection, parametrized by a DevExtreme [[loadOptions|loadOptions]] object.
 
-### Requirements and installation
+### Requirements
 
-Please see [the main README](https://github.com/oliversturm/devextreme-query-mongodb/blob/master/README.md) for details on requirements and installation.
+**devextreme-query-mongodb** requires at least version 7.3 of Node.js, and you need to pass the `--harmony` flag when running `node` (unless you're using the latest 8.x nightly builds, where `--harmony` is not required anymore). The reason for this requirement is that **devextreme-query-mongodb** uses `async` and `await`.
+
+### Installing **devextreme-query-mongodb**
+
+The library is available through npm:
+
+`npm install devextreme-query-mongodb`
 
 ### Running queries
 
