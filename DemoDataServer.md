@@ -63,7 +63,7 @@ mongodb.MongoClient.connect(mongoUri, function(err, database) {
 
   const httpServer = http.createServer(app);
   httpServer.listen(process.env.HTTPPORT || 8080, function() {
-    var port = httpServer.address().port;
+    const port = httpServer.address().port;
     console.log('HTTP server running on port', port);
   });
 
@@ -73,7 +73,7 @@ mongodb.MongoClient.connect(mongoUri, function(err, database) {
   };
   const httpsServer = https.createServer(httpsOptions, app);
   httpsServer.listen(process.env.HTTPSPORT || 8081, function() {
-    var port = httpsServer.address().port;
+    const port = httpsServer.address().port;
     console.log('HTTPS server running on port', port);
   });
 });
