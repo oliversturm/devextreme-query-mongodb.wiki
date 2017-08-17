@@ -51,3 +51,7 @@ async function queryData() {
 ```
 
 Please see the [[Query API|QueryAPI]] page for more details.
+
+### Running a data server
+
+Since version 2, *devextreme-query-mongodb* makes it very easy to run a data server that can be used by DevExtreme clients. The main component that has been added to the library for the purpose is the [[OptionsAPI]]. Please check out the [[DemoDataServer]] page for sample code to run a data server. 
