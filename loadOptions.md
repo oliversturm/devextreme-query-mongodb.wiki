@@ -53,6 +53,10 @@ Finally, special syntax is supported to access "parts" of the information contai
 
 **Note that you need to consider time zones when you use field prefixes that extract date detail. Please see the [[Query API|QueryAPI]] documentation to find out more.**
 
+##### ObjectId Filtering
+
+The special operator `equalsObjectId` is supported to filter by [MongoDB ObjectId](https://docs.mongodb.com/manual/reference/method/ObjectId/) values. This is required if your MongoDB document has a value of ObjectId type and you want to compare it to a string representation of such an id. The standard `=` operator doesn't work correctly in that case, but `equalsObjectId` does. ([Two tests illustrate this feature.](https://github.com/oliversturm/devextreme-query-mongodb/blob/0def82b30520dcfb43ad902449a4b25549f510b2/src/index.test.js#L1940-L1975))
+
 #### Grouping
 
 The `group` structure is a flat array of group definitions. Each group definition can have the following parameters:
