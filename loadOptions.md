@@ -24,10 +24,10 @@ The result of a query operation returned by *devextreme-query-mongodb* looks lik
 
 ```js 
 {
-	data: [ ... ],    // list of result data objects
-	summary: [ ... ], // list of summary results if requested in totalSummary
-	totalCount: 10,   // if required in requireTotalCount
-	groupCount: 3     // if required in requireGroupCount
+  data: [ ... ],    // list of result data objects
+  summary: [ ... ], // list of summary results if requested in totalSummary
+  totalCount: 10,   // if required in requireTotalCount
+  groupCount: 3     // if required in requireGroupCount
 }
 ```
 
@@ -41,8 +41,8 @@ Individual filter criteria have the format `[ "field", "operator", "value" ]`, w
   "and",
   [
     [ "otherField", "<", 3 ],
-	"or",
-	[ "otherField", ">", 11 ]
+    "or",
+    [ "otherField", ">", 11 ]
   ]
 ]
 ```
