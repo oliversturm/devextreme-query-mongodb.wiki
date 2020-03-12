@@ -72,19 +72,19 @@ For group queries, the result data structure is different from the simple query 
 
 ```js
 {
-	data: [              // list of groups
-	  {
-	    count: 3,        // count of items in this group, even if items=null
-		key: "groupKey", // value that grouping was applied on
-		items: [ ... ],  // sub-groups or data objects (for the last group when isExpanded=true)
-		                 //   can be null when isExpanded=false and there are no further groups
-        summary: [ ...]  // list of group summary results if requested in groupSummary
-	  },
-	  ...                // further groups on this level
-	],
-	summary: [ ... ],    // list of summary results if requested in totalSummary
-	totalCount: 10,      // if required in requireTotalCount
-	groupCount: 3        // if required in requireGroupCount
+  data: [              // list of groups
+    {
+      count: 3,        // count of items in this group, even if items=null
+      key: "groupKey", // value that grouping was applied on
+      items: [ ... ],  // sub-groups or data objects (for the last group when isExpanded=true)
+                       //   can be null when isExpanded=false and there are no further groups
+      summary: [ ...]  // list of group summary results if requested in groupSummary
+    },
+    ...                // further groups on this level
+  ],
+  summary: [ ... ],    // list of summary results if requested in totalSummary
+  totalCount: 10,      // if required in requireTotalCount
+  groupCount: 3        // if required in requireGroupCount
 }
 ```
 
