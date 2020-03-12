@@ -92,5 +92,5 @@ Note that the `key` in each group is the value used for grouping. In simple `sel
 
 #### Examples
 
-The [tests implemented for the package](https://github.com/oliversturm/devextreme-query-mongodb/blob/master/tests/tests.js) show many examples of `loadOptions` structures.
+The [tests implemented for the package](https://github.com/oliversturm/devextreme-query-mongodb/blob/master/src/index.test.js) show many examples of `loadOptions` structures.
 
