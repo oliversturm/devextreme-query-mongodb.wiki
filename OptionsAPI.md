@@ -1,6 +1,6 @@
-The [[Query API|QueryAPI]] published by *devextreme-query-mongodb* requires a valid [[loadOptions]] structure for any call to the `query` function. If you set up at a data service that queries information from a database on behalf of a client, you need to make sure that parameters passed by the client are valid before passing your `loadOptions` to `query`. Of course you could have all sorts of custom validation processes to run, but the basic technical requirements can be standardized.
+The [[Query API|QueryAPI]] published by _devextreme-query-mongodb_ requires a valid [[loadOptions]] structure for any call to the `query` function. If you set up at a data service that queries information from a database on behalf of a client, you need to make sure that parameters passed by the client are valid before passing your `loadOptions` to `query`. Of course you could have all sorts of custom validation processes to run, but the basic technical requirements can be standardized.
 
-Starting with version 2, *devextreme-query-mongodb* provides a helper function called `getOptions` that performs validations and consistency checks on parameters passed from a client and returns valid `loadOptions` and processing options to pass to `query`. For example, if your client passes options in the query string of a request, you can retrieve `loadOptions` like this:
+Starting with version 2, _devextreme-query-mongodb_ provides a helper function called `getOptions` that performs validations and consistency checks on parameters passed from a client and returns valid `loadOptions` and processing options to pass to `query`. For example, if your client passes options in the query string of a request, you can retrieve `loadOptions` like this:
 
 ```js
 const getOptions = require('devextreme-query-mongodb/options').getOptions;
@@ -11,10 +11,11 @@ const getOptions = require('devextreme-query-mongodb/options').getOptions;
 const loadOptions = getOptions(req.query);
 ```
 
-The object passed to `getOptions` is expected to adhere to the [[loadOptions]] structure, with two additions:
+The object passed to `getOptions` is expected to adhere to the [[loadOptions]] structure, with three additions:
 
 1. A `summaryQueryLimit` (see [[QueryAPI]]) can be included
 1. A field `tzOffset` can be included, which is translated to the processing option `timezoneOffset` (again, see [[QueryAPI]])
+1. A field `caseInsensitiveRegex` (see [[QueryAPI]]) can be included
 
 ### Using a schema
 
@@ -25,7 +26,7 @@ For instance, if you know that your collection documents have an `intNum` field 
 ```js
 getOptions(req.query, {
   intNum: 'int',
-  floatNum: 'float'
+  floatNum: 'float',
 });
 ```
 
