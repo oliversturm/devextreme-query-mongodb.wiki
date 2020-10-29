@@ -43,8 +43,8 @@ async function queryData() {
 			filter: [ "intval", ">", 47 ],
 			sort: [ { selector: "intval", desc: true }]
 		});
-		
-		// Now "results" contains an array of ten or fewer documents from the 
+
+		// Now "results" contains an array of ten or fewer documents from the
 		// "values" collection that have intval > 47, sorted descendingly by intval.
 	});
 }
@@ -54,4 +54,8 @@ Please see the [[Query API|QueryAPI]] page for more details.
 
 ### Running a data server
 
-Since version 2, *devextreme-query-mongodb* makes it very easy to run a data server that can be used by DevExtreme clients. The main component that has been added to the library for the purpose is the [[OptionsAPI]]. Please check out the [[DemoDataServer]] page for sample code to run a data server. 
+Since version 2, _devextreme-query-mongodb_ makes it very easy to run a data server that can be used by DevExtreme clients. The main component that has been added to the library for the purpose is the [[OptionsAPI]]. Please check out the [[DemoDataServer]] page for sample code to run a data server.
+
+## Breaking Changes
+
+Please see [[BreakingChanges]].
