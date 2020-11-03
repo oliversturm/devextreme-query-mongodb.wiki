@@ -23,14 +23,14 @@ async function queryData() {
 
 In addition to the `collection` and `loadOptions` parameters, the `query` function accepts an optional configuration object. Here is an overview of the available options, please see the sections below the table for details.
 
-| Option                    | Details                                                                                                                                               |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `replaceIds`              | (default: `true`) - return `_id` field values as strings                                                                                              |
-| `summaryQueryLimit`       | (default: `100`) - safety net to protect against overly large numbers of per-group summary queries                                                    |
-| `timezoneOffset`          | (default: `0`) - facilitate handling of time zone differences between server and client for date/time field postfixes in filters or group definitions |
-| `caseInsensitiveRegex`    | (default: `true`) - change case sensitivity of string filter and search criteria                                                                      |
-| `aggregateOptions`        | (default: unset) - specify options for the `aggregate` calls to the MongoDB collection                                                                |
-| `dynamicAggregateOptions` | (default: unset) - dynamically configure options for the `aggregate` calls to the MongoDB collection                                                  |
+| Option                                                                                                                                       | Details                                                                                                                                               |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`replaceIds`](https://github.com/oliversturm/devextreme-query-mongodb/wiki/QueryAPI#processing-option-replaceids)                           | (default: `true`) - return `_id` field values as strings                                                                                              |
+| [`summaryQueryLimit`](https://github.com/oliversturm/devextreme-query-mongodb/wiki/QueryAPI#processing-option-summaryquerylimit)             | (default: `100`) - safety net to protect against overly large numbers of per-group summary queries                                                    |
+| [`timezoneOffset`](https://github.com/oliversturm/devextreme-query-mongodb/wiki/QueryAPI#processing-option-timezoneoffset)                   | (default: `0`) - facilitate handling of time zone differences between server and client for date/time field postfixes in filters or group definitions |
+| [`caseInsensitiveRegex`](https://github.com/oliversturm/devextreme-query-mongodb/wiki/QueryAPI#processing-option-caseinsensitiveregex)       | (default: `true`) - change case sensitivity of string filter and search criteria                                                                      |
+| [`aggregateOptions`](https://github.com/oliversturm/devextreme-query-mongodb/wiki/QueryAPI#processing-option-aggregateoptions)               | (default: unset) - specify options for the `aggregate` calls to the MongoDB collection                                                                |
+| [`dynamicAggregateOptions`](https://github.com/oliversturm/devextreme-query-mongodb/wiki/QueryAPI#processing-option-dynamicaggregateoptions) | (default: unset) - dynamically configure options for the `aggregate` calls to the MongoDB collection                                                  |
 
 For clarity, a `query` call that passes processing options might look like this:
 
@@ -76,7 +76,7 @@ If the option is `true`, all [`$regex` queries](https://docs.mongodb.com/manual/
 
 ### Processing option: `aggregateOptions`
 
-Queries executed by **devextreme-query-mongodb** utilize the MongoDB [`collection.aggregate`](https://docs.mongodb.com/manual/reference/method/db.collection.aggregate/). The function supports a set of options. Using the `aggregateOptions` option, the following options can be configured:
+Queries executed by **devextreme-query-mongodb** utilize the MongoDB function [`collection.aggregate`](https://docs.mongodb.com/manual/reference/method/db.collection.aggregate/). The function supports a set of options. Using the `aggregateOptions` option, the following options can be configured:
 
 - `allowDiskUse`
 - `maxTimeMS`
