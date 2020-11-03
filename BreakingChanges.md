@@ -1,4 +1,4 @@
-## 2.0.11 - published 3nd November 2020
+## 2.0.11 - published 3rd November 2020
 
 To avoid false positives as in [this bug report](https://github.com/oliversturm/devextreme-query-mongodb/issues/26), filter and search values are not auto-converted for boolean and date/time values anymore (a hidden feature of the `getOptions` function in versions prior to 2.0.11). Now you need to [specify a schema explicitly](https://github.com/oliversturm/devextreme-query-mongodb/wiki/OptionsAPI#using-a-schema). For instance:
 
