@@ -19,7 +19,7 @@ The object passed to `getOptions` is expected to adhere to the [[loadOptions]] s
 
 ### Using a schema
 
-For purposes of comparing data values, it is important that any values used in the `filter` and `searchValue` fields have the correct types. When query parameters are received from a client, they may be transferred in string form. By passing a schema to `getOptions`, named values can be converted automatically. This mechanism is currently implemented for `int` and `float` values only.
+For purposes of comparing data values, it is important that any values used in the `filter` and `searchValue` fields have the correct types. When query parameters are received from a client, they may be transferred in string form. By passing a schema to `getOptions`, named values can be converted automatically. This mechanism is currently implemented for `int`, `float`, `Date` and `boolean` (use the `bool` type name) values.
 
 For instance, if you know that your collection documents have an `intNum` field of type `int` and a `floatNum` field of type `float`, you can call `getOptions` like this to make sure that any `filter` and search parameters are converted accordingly:
 
@@ -29,6 +29,8 @@ getOptions(req.query, {
   floatNum: 'float',
 });
 ```
+
+**Note** that since version 2.0.11 the schema mechanism is the only way of converting types for data passed with `filter` and `search` criteria. Auto-conversion happened in previous versions, but this has been removed. Also see [[BreakingChanges]].
 
 ### Example
 
