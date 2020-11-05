@@ -31,6 +31,7 @@ In addition to the `collection` and `loadOptions` parameters, the `query` functi
 | [`caseInsensitiveRegex`](https://github.com/oliversturm/devextreme-query-mongodb/wiki/QueryAPI#processing-option-caseinsensitiveregex)       | (default: `true`) - change case sensitivity of string filter and search criteria                                                                      |
 | [`aggregateOptions`](https://github.com/oliversturm/devextreme-query-mongodb/wiki/QueryAPI#processing-option-aggregateoptions)               | (default: unset) - specify options for the `aggregate` calls to the MongoDB collection                                                                |
 | [`dynamicAggregateOptions`](https://github.com/oliversturm/devextreme-query-mongodb/wiki/QueryAPI#processing-option-dynamicaggregateoptions) | (default: unset) - dynamically configure options for the `aggregate` calls to the MongoDB collection                                                  |
+| [`preferMetadataCount`](https://github.com/oliversturm/devextreme-query-mongodb/wiki/QueryAPI#processing-option-prefermetadatacount)         | (default: false) - **not recommended for general use, see description!** - prefer metadata based total-count mechanism                                |
 
 For clarity, a `query` call that passes processing options might look like this:
 
@@ -113,3 +114,15 @@ Unfortunately the meaning of each call within the context of the overall query a
 The return value of `dynamicAggregateOptions` is used directly in the following call to `collection.aggregate`, but it is first filtered as described above for `aggregateOptions`.
 
 **Note** that only one of `aggregateOptions` and `dynamicAggregateOptions` can be used at a time. `dynamicAggregateOptions` takes preference if included.
+
+### Processing option: `preferMetadataCount`
+
+**Note: Not recommended for general use! Please read the description carefully and make sure you understand the implications if you decide to use this option.**
+
+[This issue](https://github.com/oliversturm/devextreme-query-mongodb/issues/31) describes research into the performance of different "count" mechanisms. **devextreme-query-mongodb** requires a "count" algorithm in several scenarios, and specifically the `requireTotalCount` load option can result in significant overhead for some queries. However, client components may require the total count to enable paging features.
+
+MongoDB supports [a metadata-based count function](https://docs.mongodb.com/manual/reference/command/count/#dbcmd.count), but according to docs and tests with the Node driver this function is now deprecated since it doesn't render correct results in all cases.
+
+[This issue comment](https://github.com/oliversturm/devextreme-query-mongodb/issues/31#issuecomment-721779500) describes the conditions under which the option `preferMetadataCount` can be used in spite of the deprecation situation, to benefit from the faster "count" functionality.
+
+**Note** that the feature may be removed in the future if the MongoDB driver changes.
