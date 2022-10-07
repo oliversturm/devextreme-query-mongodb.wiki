@@ -19,7 +19,7 @@ The object passed to `getOptions` is expected to adhere to the [[loadOptions]] s
 
 ### Using a schema
 
-For purposes of comparing data values, it is important that any values used in the `filter` and `searchValue` fields have the correct types. When query parameters are received from a client, they may be transferred in string form. By passing a schema to `getOptions`, named values can be converted automatically. This mechanism is currently implemented for `int`, `float`, `Date` and `boolean` (use the `bool` type name) values.
+For purposes of comparing data values, it is important that any values used in the `filter` and `searchValue` fields have the correct types. When query parameters are received from a client, they may be transferred in string form. By passing a schema to `getOptions`, named values can be converted automatically. This mechanism is currently implemented for `int`, `float`, `Date` (type name: `datetime`) and `boolean` (type name: `bool`) values.
 
 For instance, if you know that your collection documents have an `intNum` field of type `int` and a `floatNum` field of type `float`, you can call `getOptions` like this to make sure that any `filter` and search parameters are converted accordingly:
 
@@ -27,6 +27,15 @@ For instance, if you know that your collection documents have an `intNum` field 
 getOptions(req.query, {
   intNum: 'int',
   floatNum: 'float',
+});
+```
+
+Property paths can be used as well:
+
+```js
+getOptions(req.query, {
+  'customer.registration.date': 'datetime',
+  'customer.emailConfirmed': 'bool'
 });
 ```
 
